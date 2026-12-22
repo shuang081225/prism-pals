@@ -4,11 +4,19 @@
 
 ![赶工、无语、演说和得意的四个瞬间](assets/poses.png)
 
-**[查看 12 秒视频](assets/preview.mp4)** · [透明 SVG](assets/prism-pals.svg) · [MIT](LICENSE)
+**[互动视频](assets/interaction.mp4)** · [原版轮班动画](assets/preview.mp4) · [透明 SVG](assets/prism-pals.svg) · [MIT](LICENSE)
 
-## 本地运行
+## v0.2.0 · 戳、按、拖
 
-下载并解压整个项目，双击 `index.html`。用「赶工」「演说」跳到对应段落，用「重播交班」查看蓄力、旋转与落地回弹。还可以切换半速、暂停与显示尺寸。系统开启减少动态效果时，点击播放即可开始。
+下载并解压整个项目，双击 `index.html`，用鼠标或触屏操作输入框上方的海豚。点击「工作狂」或「表演狂」可直接切换角色。
+
+| 操作 | 效果 |
+| --- | --- |
+| 连戳四下 | 每下点亮一颗星，第四下两只一起跃起击掌。相邻两次间隔不超过 1.25 秒 |
+| 按住后放开 | 约 0.22 秒开始压扁，约 1.3 秒蓄满，松手翻滚回弹 |
+| 拖动后放开 | 工作狂眼镜滑落，慌张地扑腾，表演狂伸展小手兜风。松手后自动回到原位 |
+
+按住时移动至少 7 个屏幕 CSS 像素会转为拖动。拖动和长按会清空连戳计数。活动范围限于演示页面的画布。
 
 无需安装依赖、登录或联网。页面中的输入框只演示位置。动画由本地时钟驱动，不读取对话、键盘输入或任务记录。
 
@@ -39,9 +47,15 @@
 | `pals.time` / `pals.paused` | 读取循环内的秒数和暂停状态 |
 | `pals.destroy()` | 移除组件前停止播放并清空画布 |
 
+### 开启互动
+
+默认保留 v0.1 的 136 × 86 纯展示布局。要使用互动，将上例中的 canvas 样式改为 `position:absolute; bottom:100%; right:0; width:min(100%, 320px); touch-action:none`，并将容器顶部间距增至 152px。移除 `aria-hidden` 和 `pointer-events:none`。在创建时添加 `interactive: true`，具体布局见 [index.html](index.html)。
+
+互动组件新增 `pals.poke()` 和 `pals.state`。前者在播放中模拟一次短戳，返回当前次数，忙碌时返回 0。后者可读取 idle、hold、jump、drag、return 或 duet。SVG 与 MP4 仅用于展示。
+
 ## Antigravity 外观素材
 
-首版提供动画组件和可用于主题的素材。没有 MCP 服务、任务监听或对原生应用的修改。
+本项目提供动画组件和可用于主题的素材。没有 MCP 服务、任务监听或对原生应用的修改。
 
 - `assets/prism-pals.svg` 是透明背景的 136 × 86 像素动画，帧率 30 fps。它用 CSS 播放内嵌的 PNG 帧图。限制动画或内嵌图片的查看器可能只显示第一帧或空白。
 - 如需试做壁纸，可参照 [Antigravity 官方主题文档](https://antigravity.google/docs/themes/)，在桌面版中将 SVG 交给 `/theme`，要求把它按原比例放在首页壁纸右下角，避开正文区域。请保留 SVG 的内嵌图片和动画，避免把整只海豚拉伸到全屏。
@@ -57,6 +71,7 @@
 ```sh
 npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100
 node tools/check.cjs
+node tools/gestures.cjs
 node tools/export.cjs
 ```
 

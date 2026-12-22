@@ -2,7 +2,9 @@
 (function (root) {
   'use strict';
 
-  function create(cv, options = {}) {
+  function create(stage, options = {}) {
+    const interactive = options.interactive === true;
+    const cv = interactive ? document.createElement('canvas') : stage;
     cv.width = 544;
     cv.height = 344;
     const screenCtx=cv.getContext('2d'),{sin, cos, PI, round: R}=Math;
@@ -84,7 +86,8 @@
     }
 
     // Draw one pearl mascot in local coordinates. Mirror it for the speaker.
-    function fish(x,y,d,t,w,h,j,blink){
+    function fish(x,y,d,t,w,h,j,blink,duetFace=false){
+        const glasses=duetFace&&d===1, cheeky=duetFace&&d===-1;
         let phase=t*2*PI,tail=R(2*sin(phase*.8)),tip=2*w*sin(phase*3),s=0,r=18-s,f=R(3*(1-j)),b=w*(1+sin(phase*2))-h*2;
         c.save();
         c.translate(R(x),R(y));
@@ -135,12 +138,25 @@
         }
         badge(-6.25,-13.3,d,now);
         c.save();
-        c.translate(f*(1-h)+look,b+stress*2-pride*2);
+        c.translate(f*(1-h)+look-(duetFace?1:0),b+stress*2-pride*2);
         for(let side of [-1,1]){
             let a=side*8; c.globalAlpha=1-w*.85; oval(a+side*2,4,3,1,'#ffd9e2');
             box(a+side*2,4,2,1,'#ffb5c9');
             c.globalAlpha=1;
-            if(stress>.42){
+            if(cheeky){
+                const brow=side===1?-6:-5;
+                box(a-2,brow,4,1,ink);box(a+(side===1?2:-3),brow+1,2,1,ink);
+                box(a-3,-1,6,1.6,ink);box(a+side*3-1,-2,2,1.4,ink);
+                if(!(side===-1 && t>1.02 && t<1.27)){
+                    box(a,0,2.3,2,ink);box(a,1.4,2,.7,'#8159ac');
+                }
+            }else if(glasses){
+                if(pressure>.35)box(a-3,0,6,2,ink);else if(blink)box(a-2,0,5,1,ink);
+                else{oval(a+1,0,1,2,ink);box(a+1,-1,1,1,white)}
+                box(a-2,-4,4,1,ink);
+            }else if(joy){
+                box(a-3,0,2,2,ink);box(a-2,-1,2,2,ink);box(a-1,-2,3,2,ink);box(a+1,-1,2,2,ink);box(a+2,0,2,2,ink)
+            } else if(stress>.42){
                 box(a-3,-1,7,1.5,ink);
                 box(a-1,0,2,2,ink)
             } else if(w>.4){
@@ -159,7 +175,15 @@
                 if(h>.5)box(a-2,-5+(side==1?1:0),4,1,ink)
             }
         }
-        if(stress>.42){
+        if(cheeky){
+            box(-5,1,2,1.5,ink);box(-4,2,2,1.5,ink);box(-2,3,5,1.5,ink);
+            box(2,2,3,1.5,ink);box(4,1,2,1.5,ink);box(5,0,1,1,ink);
+            if(t>.55&&t<1.58){box(-3,4,5,1,ink);box(-3,3,1,1,white)}
+        }else if(glasses){
+            if(wind>.3){oval(0,5,2,2,ink);box(-1,6,3,1,pink)}else box(-2,3,5,1,ink);if(joy)box(2,2,1,1,ink)
+        }else if(joy){
+            box(-3,1,7,2,ink);box(-2,3,5,2,ink);box(-1,4,3,1,'#ff9cb1')
+        } else if(stress>.42){
             box(-3,3,6,1,ink)
         } else if(w>.4){
             box(-2,3,4,1,ink);
@@ -183,9 +207,10 @@
             box(1,2,2,1,ink);
             box(3,1,1,1,ink)
         }
-        if(w>.01){
+        if(glasses||w>.01){
+            if(glasses)w=1;
             c.globalAlpha=w;
-            c.translate(0,-9*(1-w));
+            c.translate(0,-9*(1-w)+wind*(3+sin(t*14)));c.rotate(.18*wind);
             box(-3,-2,7,1,ink);
             for(let v of [-8,8])for(let m=-6; m<=6; m++)for(let n=-6; n<=6; n++){
                 let a=m*m+n*n;
@@ -194,8 +219,19 @@
             c.globalAlpha=1
         }
         c.restore();
+        if(glasses)w=0;
         for(let e of [-1,1]){
-            let reach=h*(1-pride)*(.15+.85*(e===1?1-gesture:gesture)); let ax=e*(13-5*w+6*reach+4*pride)+w*4,ay=10+w*6+e*tip*(1-stress)*(1+.45*panic)-13*reach-6*pride-2*w+2*stress; oval(ax,ay,4,3,'#b9b7d4');
+            let reach=h*(1-pride)*(.15+.85*(e===1?1-gesture:gesture)); let ax=e*(13-5*w+6*reach+4*pride)+w*4,ay=10+w*6+e*tip*(1-stress)*(1+.45*panic)-13*reach-6*pride-2*w+2*stress; if (reachUp && e===1) {
+              ax+=11*reachUp;ay-=14*reachUp;
+              poly(lil,12,6,ax-2,ay-2,ax+2,ay+2,15,10);
+              poly(snow,12,5,ax-2,ay-2,ax+1,ay+1,14,8);
+            }
+            if(wind){
+              ax+=e*(cheeky?9:5)*wind;ay-=wind*(cheeky?13+2*sin(t*7):7+7*sin(t*29+e*1.57));
+              poly(lil,e*11,5,ax-2*e,ay-2,ax+2*e,ay+2,e*13,10);
+              poly(white,e*11,4,ax-2*e,ay-2,ax+2*e,ay+1,e*13,8)
+            }
+            oval(ax,ay,4,3,'#b9b7d4');
             oval(ax,ay-1,4,3,snow);
             oval(ax,ay-2,3,2,white);
             box(ax-1,ay+1,3,1,ice)
@@ -317,7 +353,7 @@
     }
 
     // Each performer has five seconds on stage and one second to hand over.
-    function draw(t){
+    function ordinary(t){
         c.clearRect(0,0,136,86);
         const star=t%12>=6,u=t%6;
         if(u<5){
@@ -356,12 +392,224 @@
         c.globalAlpha=1
     }
 
-    let clock = 0.35, speed = 1, last = null, frame = null;
-    function paint(time) {
-      if (last !== null) clock = (clock + Math.min(0.08, (time - last) / 1000) * speed) % 12;
-      last = time;
-      draw(clock);
-      frame = requestAnimationFrame(paint);
+
+    let clock=.35, speed=1, last=null, frame=null, count=0, since=99, party=-1;
+    let reachUp=0, joy=false;
+    const impact=.86;
+    function poke(){
+      if(party>=0 || action)return 0;
+      count=since>1.25?1:count+1;
+      since=0;
+      if(count===4){party=0;count=0;return 4}
+      return count;
+    }
+    const pulse=(t,center,width)=>Math.exp(-(((t-center)/width)**2));
+    function duet(t){
+      const mix=smooth(t/.23)*(1-smooth((t-1.81)/.35));
+      if(mix<1){c.clearRect(0,0,136,86);c.save();c.globalAlpha=1-smooth(t/.13)*(1-smooth((t-2)/.16));c.drawImage(frozen,0,0,136,86);c.restore()}
+      else c.clearRect(0,0,136,86);
+      const a=clamp((t-.42)/.41), b=clamp((t-.94)/.41);
+      const up=1-(1-a)**2-b*b, land=Math.max(0,t-1.35);
+      const squeeze=smooth((t-.21)/.16)*(1-smooth((t-.37)/.13));
+      const bounce=land>0?Math.exp(-8*land)*sin(23*land):0;
+      const y=66-34*up+2.8*squeeze+6*bounce;
+      const dx=31-8.4*smooth(a)+8.4*smooth(b);
+      const stretch=-.16*squeeze+.105*sin(a*PI)+.09*sin(b*PI)-.27*bounce;
+      reachUp=smooth((t-.5)/.30)*(1-smooth((t-1.02)/.29));
+      joy=t>.65&&t<1.51;
+      stress=panic=pride=look=gesture=0;now=t;
+      lag=3*sin(PI*(a+b)) + 6*bounce;
+      for(let d of [1,-1]){
+        c=layer;layer.clearRect(0,0,96,80);
+        fish(48,40,d,t,0,0,0,t>.29&&t<.43,true);
+        c=screenCtx;
+        let size=.8+.025*up;
+        let lead=d===(clock<6?1:-1), move=lead?smooth(t/.32)*(1-smooth((t-1.64)/.41)):1;
+        if(lead)size+=.2*(1-move);
+        stamp(68-d*dx*move,y+(lead?0:13*(1-mix)),size/(1+stretch),size*(1+stretch),d*(.17*sin(PI*a)-.16*sin(PI*b)+.23*bounce),lead?smooth(t/.13)*(1-smooth((t-2)/.16)):mix);
+      }
+      reachUp=0;joy=false;
+      const dt=t-impact;
+      if(dt>=0&&dt<.84){
+        const r=clamp(dt/.54), flash=pulse(dt,.065,.092);
+        if(dt<.26){c.save();c.translate(68,27);c.scale(.18+flash,.18+flash);badge(0,0,1,0);c.restore()}
+        for(let i=0;i<10;i++){
+          let angle=i*PI/5+.18,dist=5+19*(1-(1-r)**3);
+          c.globalAlpha=1-smooth(r);spark(68+cos(angle)*dist,25+sin(angle)*dist+6*r*r,i%2?1:2,i%2?gold:bow[i%7])
+        }
+        c.globalAlpha=1;
+        if(dt>.14){
+          let fade=smooth((dt-.14)/.12)*(1-smooth((dt-.59)/.24));
+          c.save();c.translate(68,23-14*dt);c.scale(fade,fade);
+          for(let [i,w] of [[0,3],[1,4],[2,4],[3,3],[4,2],[5,1],[6,0]])box(-w,i,2*w+1,1,'#ff9dbe');
+          box(-1,0,3,1,'#09090b');box(-2,1,1,1,white);c.restore()
+        }
+      }
+    }
+    const frozen=document.createElement('canvas');
+    frozen.width=544;frozen.height=344;
+    function render(){
+      if(party>=0){duet(party);return}
+      if(!count){ordinary(clock);return}
+      const kick=(.8+count*.22)*Math.exp(-8*since)*sin(22*since);
+      c.clearRect(0,0,136,86);c.save();c.translate(68,82-5*kick);c.scale(1-.07*kick,1+.05*kick);c.translate(-68,-82);
+      ordinary(clock);c.restore();
+      c.globalAlpha=1-smooth((since-.9)/.35);
+      for(let i=0;i<4;i++)spark(53+i*10,19-(i===count-1?4*kick:0),i<count?3:1,i<count?gold:'#8b88ad');
+      c.globalAlpha=1;
+    }
+    const W=320,H=152,homeX=245,homeY=131;
+    if (interactive) { stage.width=W*4; stage.height=H*4; }
+    const scene=stage.getContext('2d');if (interactive) scene.scale(4,4);
+    let hand=null,action=null,wind=0,pressure=0;
+    const cap=(n,min,max)=>Math.max(min,Math.min(n,max));
+    function point(e){
+      const r=stage.getBoundingClientRect();
+      return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}
+    }
+    function hit(p){
+      if(party>=0||action)return false;
+      const x=R((p.x-homeX+68)*4), y=R((p.y-homeY+65)*4);
+      if(x<0||y<0||x>=544||y>=344)return false;
+      const a=screenCtx.getImageData(Math.max(0,x-10),Math.max(0,y-10),20,20).data;
+      for(let j=3;j<a.length;j+=4)if(a[j]>64)return true;
+      return false
+    }
+    function down(e){
+      if(hand||e.button!==0||e.isPrimary===false)return;
+      const p=point(e);if(!hit(p))return;
+      e.preventDefault(); stage.setPointerCapture(e.pointerId);
+      hand={...p,id:e.pointerId,px:e.clientX,py:e.clientY,stamp:e.timeStamp,age:0};
+      stage.style.cursor='grabbing';play()
+    }
+    function engage(kind){
+      count=0;since=99;
+      if(!action)action={star:(clock+.52)%12>=6,x:homeX,y:homeY,vx:0,vy:0,tilt:0,q:0,t:0};
+      Object.assign(action,{kind,tx:homeX,ty:homeY});
+    }
+    function move(e){
+      if(!hand){stage.style.cursor=hit(point(e))?'grab':'default';return}
+      if(e.pointerId!==hand.id)return;
+      if(action?.kind!=='drag'&&Math.hypot(e.clientX-hand.px,e.clientY-hand.py)>=7)engage('drag');
+      if(action?.kind==='drag'){
+        let p=point(e);action.tx=cap(homeX+p.x-hand.x,38,W-38);
+        action.ty=cap(homeY+p.y-hand.y,33,homeY);
+      }
+    }
+    function end(e,cancel=false){
+      if(!hand||e.pointerId!==hand.id)return;
+      if(!cancel)move(e);
+      const age=Math.max(hand.age,(e.timeStamp-hand.stamp)/1000);
+      hand=null;stage.style.cursor='grab';
+      if(!action&&!cancel&&age>=.22){engage('hold');action.q=clamp((age-.2)/1.14)}
+      if(!action){if(!cancel)poke();return}
+      const a=action;
+      Object.assign(a,{kind:a.kind==='drag'?'return':'jump',time:0,ox:a.x,oy:a.y,
+        ax:cap(a.vx,-350,350),ay:cap(a.vy,-220,220),lean:a.tilt,power:a.q,
+        duration:.44+.35*a.q});
+    }
+    const cleanups = [];
+    function listen(target, name, handler) {
+      target.addEventListener(name, handler);
+      cleanups.push(() => target.removeEventListener(name, handler));
+    }
+    if (interactive) {
+      const cursor = stage.style.cursor;
+      cleanups.push(() => { stage.style.cursor = cursor; });
+      listen(stage, 'pointerdown', down);
+      listen(stage, 'pointermove', move);
+      listen(stage, 'pointerup', e => end(e));
+      for (const name of ['pointercancel', 'lostpointercapture']) {
+        listen(stage, name, e => end(e, true));
+      }
+      listen(stage, 'contextmenu', e => e.preventDefault());
+      listen(window, 'blur', () => {
+        if (hand) end({pointerId: hand.id, timeStamp: performance.now()}, true);
+      });
+    }
+
+    function animate(dt){
+      if(hand){hand.age+=dt;if(!action&&hand.age>=.22)engage('hold')}
+      const a=action;if(!a)return;
+      a.t+=dt;
+      if(a.kind==='hold'){
+        a.q=.12*smooth((hand.age-.22)/.1)+.88*smooth((hand.age-.22)/1.1)
+      }else if(a.kind==='drag'){
+        a.q*=Math.exp(-16*dt);
+        const ox=a.x,oy=a.y;
+        a.x+=(a.tx-a.x)*(1-Math.exp(-31*dt));a.y+=(a.ty-a.y)*(1-Math.exp(-31*dt));
+        a.vx=(a.x-ox)/Math.max(dt,.001);a.vy=(a.y-oy)/Math.max(dt,.001);
+        a.tilt+=(cap(a.vx/800,-.49,.49)-a.tilt)*(1-Math.exp(-10*dt))
+      }else{
+        a.time+=dt*speed;
+        if(a.time>(a.kind==='jump'?a.duration:.58)+.66)action=null
+      }
+    }
+    function present(){
+      if (!interactive) return;
+      scene.clearRect(0,0,W,H);
+      const a=action;
+      if(!a){scene.drawImage(cv,homeX-68,homeY-65,136,86);return}
+      let {x,y,q,tilt,t,star}=a, sx=1,sy=1,land=-1,flight=0;
+      wind=0;pressure=0;
+      if(a.kind==='jump'){
+        const p=clamp(a.time/a.duration);
+        q=a.power*(1-smooth(p/.105));land=a.time-a.duration;
+        flight=sin(PI*p);
+        y-=4*p*(1-p)*(33+61*a.power);
+        x+=sin(PI*2*p)*5;
+        tilt=(star?-1:1)*2*PI*smooth((p-.06)/.87);
+        sy+=.2*pulse(p,.13,.085)+.1*pulse(p,.94,.08);
+        sx=1/sy
+      }else if(a.kind==='return'){
+        const p=clamp(a.time/.58),blend=smooth(p),curve=.58*p*(1-p)**2;
+        land=a.time-.58;
+        x=cap(a.ox+(homeX-a.ox)*blend+a.ax*curve,36,W-36);
+        y=cap(a.oy+(homeY-a.oy)*p*p+a.ay*curve-13*sin(PI*p),31,homeY);
+        tilt=a.lean*(1-blend)+.24*sin(PI*p);
+        wind=1-blend;q*=1-blend
+      }else if(a.kind==='drag'){wind=1;tilt+=.09*sin(t*9)}
+      if(land>=0){
+        let bounce=Math.exp(-6.6*land)*sin(24*land);
+        sy=1-.34*bounce;sx=1/sy;tilt=.19*bounce;
+        y=homeY+16*(1-sy)-8*pulse(land,.20,.065)
+      }
+      pressure=q;
+      sx*=1+.55*q;sy*=1-.66*q;y+=10.55*q;
+      let fade=smooth(t/.12)*(1-smooth((land-.44)/.22));
+      scene.globalAlpha=1-fade;scene.drawImage(cv,homeX-68,homeY-65,136,86);scene.globalAlpha=1;
+      c=scene;
+      c.globalAlpha=.23*fade;oval(x,149,Math.max(5,R(19*sx*(.5+.5*y/homeY))),1,'#ac96ff');c.globalAlpha=1;
+      if(wind>.02){
+        for(let i=0;i<4;i++){
+          const z=(i*.27+t*1.5)%1;
+          c.globalAlpha=wind*sin(PI*z)*.85;
+          let X=x+(i%2?1:-1)*(24+z*12),Y=y-18+i*9;
+          if(star)spark(X,Y,2,gold);else poly(ice,X,Y-4,X+2,Y,X,Y+2,X-2,Y)
+        }c.globalAlpha=1
+      }
+      if(land>=0&&land<.36){for(let i of [-1,1]){spark(x+i*(21+land*42),141-10*sin(land*9),R(3*(1-land/.36)),gold)}}
+      stress=star?0:q;pride=panic=look=gesture=0;now=t;lag=tilt*.5+sin(t*12)*wind+q*3;
+      layer.clearRect(0,0,96,80);c=layer;
+      fish(48,40,star?-1:1,t,0,0,0,false,true);
+      c=scene;stamp(x,y,sx,sy,tilt,fade);
+      c=screenCtx;wind=pressure=0;
+    }
+
+    function paint(time){
+      const dt=last===null?0:Math.max(0,Math.min(.08,(time-last)/1000));
+      last=time;
+      animate(dt);
+      if(action){present();frame=requestAnimationFrame(paint);return}
+      if(party>=0){
+        if(party===0){ordinary(clock);const fc=frozen.getContext('2d');fc.clearRect(0,0,544,344);fc.drawImage(cv,0,0)}
+        party+=dt*speed;
+        if(party>=2.16){party=-1;since=99}
+      }else{
+        clock=(clock+dt*speed)%12;
+        since+=dt;if(since>1.25)count=0
+      }
+      render();present();frame=requestAnimationFrame(paint)
     }
     function pause() {
       if (frame !== null) cancelAnimationFrame(frame);
@@ -374,20 +622,27 @@
     function seek(seconds) {
       if (!Number.isFinite(seconds)) throw new TypeError('Expected seconds');
       clock = ((seconds % 12) + 12) % 12;
-      last = null;
-      draw(clock);
+      action=hand=null;last = null; party=-1;count=0;since=99;
+      render();present();
     }
     function setSpeed(rate) {
       if (!Number.isFinite(rate) || rate <= 0) throw new RangeError('Expected a positive speed');
       speed = rate;
     }
-    draw(clock);
+    render();present();
     if (options.autoplay !== false) play();
     return {
-      play, pause, seek, setSpeed,
+      play, pause, seek, setSpeed, poke, get state(){return action?.kind||(party>=0?"duet":"idle")},
       get paused() { return frame === null; },
       get time() { return clock; },
-      destroy() { pause(); screenCtx.clearRect(0, 0, 136, 86); }
+      destroy() {
+        pause();
+        cleanups.splice(0).forEach(remove => remove());
+        if (hand && stage.hasPointerCapture?.(hand.id)) stage.releasePointerCapture(hand.id);
+        hand = action = null;
+        screenCtx.clearRect(0, 0, 136, 86);
+        if (interactive) scene.clearRect(0, 0, W, H);
+      }
     };
   }
   root.PrismPals = { create };
