@@ -6,6 +6,10 @@
 
 **[互动视频](assets/interaction.mp4)** · [原版轮班动画](assets/preview.mp4) · [透明 SVG](assets/prism-pals.svg) · [MIT](LICENSE)
 
+## 初雪 · 双子拟人动画
+
+[观看 8 秒雪夜动画](first-snow/FirstSnow.mp4) · [原画、源码与无损动图生成方法](first-snow/)
+
 ## 彩虹四芒星
 
 <img src="assets/gemini-star.svg" width="130" height="130" alt="红顶、黄左、绿底、蓝右的像素四芒星，星光在内部闪烁">
