@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prism Ocean · 动作对照</title>
+<style>
+body{max-width:1120px;margin:4vh auto;background:#070d1b;color:#eff6ff;font:16px/1.6 system-ui;padding:0 4%}header{color:#94cbff;font:bold 14px system-ui;letter-spacing:.14em}h1{margin:.4em 0;font-size:clamp(25px,4vw,36px)}p{color:#afc1d8}main{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{border-radius:20px;border:1px solid #293853;background:#0e192b;overflow:hidden}h3{margin:16px 22px 0;font-weight:500}section{position:relative;overflow:hidden;aspect-ratio:1.68}section img{position:absolute;max-width:none;width:580%;left:-485%;top:-460%}button{border:0;border-radius:30px;padding:10px 20px;background:#1a2840;color:white;font:inherit;margin:14px 6px 4px 0}button[aria-pressed=true]{background:#99d7ff;color:#081225}img{width:100%}#status{color:#ffd393}details{margin-top:1em}button,summary{cursor:pointer}@media(max-width:680px){main{grid-template-columns:1fr}}
+</style>
+<header>✦ PRISM OCEAN</header><h1>海豚轮班 · 动作对照</h1>
+<p>先看右边 14 秒。眼镜海豚会打字、冒汗、露出紫色阴影。表演狂接班演说，最后两只一起击掌。</p>
+<main><article><h3>旧版 · 两个固定表情</h3><section><img src="assets/old-chat.svg" alt="旧版"></section></article>
+<article><h3>新版 · 420 帧</h3><section><img id="new" src="assets/chat.svg" alt="新版"></section></article></main>
+<button aria-pressed="true">SVG</button><button aria-pressed="false">WebP</button>
+<p id="status"></p>
+<p>如果右边的 SVG 不动，试试 WebP。浏览器能播放、客户端不能播放时，请先核对插件当前使用的文件路径和主题预设。</p>
+<details><summary>查看新版完整聊天壁纸</summary><img id="full" src="assets/chat.svg"></details>
+<script>
+const btn=document.querySelectorAll('button');btn.forEach((b,i)=>b.onclick=()=>{for(let k of ['new','full'])document.getElementById(k).src=i?'assets/chat.webp':'assets/chat.svg';btn.forEach(x=>x.setAttribute('aria-pressed',x===b))});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('status').textContent='检测到系统开启了减少动态效果，SVG 将保留静止画面。';
+</script></html>

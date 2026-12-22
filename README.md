@@ -6,6 +6,12 @@
 
 **[互动视频](assets/interaction.mp4)** · [原版轮班动画](assets/preview.mp4) · [透明 SVG](assets/prism-pals.svg) · [MIT](LICENSE)
 
+## Prism Ocean · 海豚轮班壁纸
+
+[下载新版修复包](ocean/Ocean-Fix.zip) · [观看 14 秒动作演示](ocean/Ocean-Motion.mp4) · [源码与安装说明](ocean/)
+
+新版聊天壁纸共 420 帧，包含焦虑冒汗、紫线无语、聚光灯演说、收赞和定时击掌。
+
 ## 初雪 · 双子拟人动画
 
 [观看 8 秒雪夜动画](first-snow/FirstSnow.mp4) · [原画、源码与无损动图生成方法](first-snow/)

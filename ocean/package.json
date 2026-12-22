@@ -1,0 +1,7 @@
+{
+  "name": "prism-ocean-motion",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "build": "bash build.sh" },
+  "dependencies": { "@napi-rs/canvas": "0.1.100", "sharp": "0.35.6" }
+}
