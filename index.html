@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism Pals · 珍珠团子</title>
+<style>
+* { box-sizing:border-box }
+body { background:#0c0c10; color:#f4f3ff; margin:0; font:15px system-ui; min-height:100svh; display:grid; place-items:center }
+main { width:min(90vw,780px); padding:30px 0 }
+h1 { font-size:23px; margin:0 }
+p { color:#b6b6c4; line-height:1.65 }
+canvas { width:min(100%,272px); margin:0 12px -2px auto; display:block; position:relative; pointer-events:none }
+section { border:1px solid #44444f; background:#19191f; border-radius:20px; padding:18px 22px; color:#b0afbd }
+nav,footer { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+footer { margin-top:32px }
+footer span { margin-left:auto; background:white; color:black; border-radius:50%; padding:5px 10px }
+nav { margin:22px 0 }
+button { font:inherit; border:1px solid #474750; background:#19191e; color:#e7e7f2; padding:7px 14px; border-radius:24px; cursor:pointer }
+button:hover,button[aria-pressed=true] { background:#dbdbff; color:#191924 }
+</style>
+<main>
+  <h1>Prism Pals · 珍珠团子</h1>
+  <p>一个赶工，一个收掌声。每隔六秒，它们轮一次班。</p>
+  <canvas aria-label="两只白色像素海豚轮流赶工和演说" role="img"></canvas>
+  <section aria-hidden="true">在这里输入消息…<footer>＋　演示输入框<span>↑</span></footer></section>
+  <nav aria-label="动画控制">
+    <button id="toggle">暂停</button><button id="work">赶工</button><button id="talk">演说</button>
+    <button id="swap">重播交班</button><button id="slow" aria-pressed="false">半速</button>
+    <button id="size">尺寸 · 2×</button>
+  </nav>
+  <p>离线预览 · 输入框仅用于展示位置，不会发送消息或读取任务。</p>
+</main>
+<script src="src/prism-pals.js"></script>
+<script>
+const el = id => document.getElementById(id);
+const canvas = document.querySelector('canvas');
+const pet = PrismPals.create(canvas, { autoplay: !matchMedia('(prefers-reduced-motion: reduce)').matches });
+const label = () => el('toggle').textContent = pet.paused ? '播放' : '暂停';
+label();
+function jump(t) { pet.seek(t); pet.play(); label(); }
+el('toggle').onclick = () => { pet.paused ? pet.play() : pet.pause(); label(); };
+el('work').onclick = () => jump(.35);
+el('talk').onclick = () => jump(6.35);
+el('swap').onclick = () => jump(pet.time >= 6 ? 10 : 4);
+el('slow').onclick = function () {
+  const slow = this.getAttribute('aria-pressed') !== 'true';
+  this.setAttribute('aria-pressed', String(slow));
+  pet.setSpeed(slow ? .5 : 1);
+};
+let zoom = 2;
+el('size').onclick = function () {
+  zoom = zoom === 4 ? 1 : zoom * 2;
+  canvas.style.width = 'min(100%, ' + zoom * 136 + 'px)';
+  this.textContent = '尺寸 · ' + zoom + '×';
+};
+</script>
+</html>
