@@ -1,12 +1,20 @@
 # Prism Ocean · 海豚轮班
 
-[下载修复包](Ocean-Fix.zip) · [观看 14 秒演示](Ocean-Motion.mp4) · [新版聊天 SVG](assets/chat.svg) · [动态 WebP](assets/chat.webp)
+## 有鼠标反馈的交互版
+
+[下载交互样例](Ocean-Interactive.zip) · [给本机 Codex 的说明](START.md) · [挂载组件](companion.js)
+
+解压后双击 ocean/interaction.html。试着连戳、按住或拖动输入框上方的海豚。鼠标交互由 ../src/prism-pals.js 处理。仅下载 ZIP 中的示例不会自动改变 Antigravity。手势回归测试可在仓库根目录安装 @napi-rs/canvas 后运行 node tools/test-ocean.cjs。
+
+## 自动播放的壁纸版
+
+[下载纯壁纸包](Ocean-Fix.zip) · [观看 14 秒演示](Ocean-Motion.mp4) · [新版聊天 SVG](assets/chat.svg) · [动态 WebP](assets/chat.webp)
 
 ![海豚轮班和击掌](close.svg)
 
 ## 使用
 
-解压修复包，双击 preview.html 比较新旧动作。把解压目录交给本机 Codex，按 [START.md](START.md) 只替换 Antigravity App 现有主题的 Chat 壁纸。修复包包含素材和本地适配说明，生成源码在本目录。已有的首页壁纸无需替换。
+解压修复包，双击 preview.html 比较新旧动作。把解压目录交给本机 Codex，按 [WALLPAPER.md](WALLPAPER.md) 只替换 Antigravity App 现有主题的 Chat 壁纸。修复包包含素材和本地适配说明，生成源码在本目录。已有的首页壁纸无需替换。
 
 - assets/home.svg 是双海豚环绕四芒星的首页壁纸。
 - assets/chat.svg 使用 30 列 × 14 行的帧图，每秒 30 帧。系统启用减少动态效果时显示静态帧。

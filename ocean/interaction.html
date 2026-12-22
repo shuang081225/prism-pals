@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism Ocean · 鼠标互动验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070d1b;color:#eef5ff;font:16px/1.6 system-ui}main{max-width:940px;margin:auto;padding:24px}nav,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}b{margin-right:auto;color:#ade1ff}button{background:#17253b;color:#dce7ff;border:1px solid #38485e;border-radius:12px;font:inherit;padding:7px 14px;cursor:pointer}button:hover{background:#2b425f}h1{font-size:clamp(21px,3.5vw,34px);margin:36px 0 8px}p{color:#adbeda}#pad{border-radius:25px;border:1px solid #455573;background:#151f32;position:relative;margin-top:230px;box-shadow:0 -2px 0 #a9cef9}textarea{color:#fff;padding:20px 22px;background:transparent;border:none;resize:none;width:100%;font:inherit;outline-offset:3px;border-radius:25px}footer{padding:7px 16px 13px;justify-content:space-between}#feedback{color:#ffe2a1}#home{background:url(assets/home.svg) center top/contain no-repeat;height:min(50vw,440px);margin:20px 0}#go{background:#bcdfff;color:#10233b}small{color:#9aacc4}mark{background:#1c334d;color:#c6edff;padding:4px 9px;border-radius:12px}
+</style>
+<main><nav><b>✦ PRISM OCEAN</b><button id="reset">回首页</button><button id="work">工作狂</button><button id="show">表演狂</button></nav>
+<div id="home" hidden></div>
+<section id="chat"><h1>试着戳一下输入框上方的海豚</h1>
+<p>连戳四下，两只一起击掌。按住约 1.3 秒再松开，或向左上方拖动后放手。</p>
+<mark id="feedback" aria-live="polite">等待操作</mark></section>
+<div id="pad"><textarea placeholder="这里可以试打字，内容仅留在本页" aria-label="试用输入框"></textarea>
+<footer><small>离线演示 · 不发送消息</small><button id="go">模拟开始对话</button></footer></div>
+<p>首页只展示星轨。进入聊天后，鼠标手势只作用于海豚。停着不动不会自动击掌。</p>
+</main>
+<script src="../src/prism-pals.js"></script><script src="companion.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+let active;
+function openChat(offset){
+ el('home').hidden=true;el('chat').hidden=false;el('go').hidden=true;el('pad').style.marginTop='230px';
+ if(!active){
+   active=mountPrismCompanion(el('pad'));
+   active.canvas.addEventListener('prism-motion',e=>{
+     el('feedback').textContent=({idle:'轮班中',hold:'正在蓄力',jump:'弹起翻滚',drag:'正在拖动',return:'回到输入框',duet:'第四下 · 击掌！'})[e.detail]
+   });
+ }
+ active.pet.seek(offset);
+}
+el('reset').onclick=()=>{active?.destroy();active=null;el('home').hidden=false;el('chat').hidden=true;el('go').hidden=false;el('pad').style.marginTop='0'};
+el('work').onclick=el('go').onclick=()=>openChat(.85);
+el('show').onclick=()=>openChat(6.85);
+openChat(.85);
+</script></html>

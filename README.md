@@ -6,9 +6,15 @@
 
 **[互动视频](assets/interaction.mp4)** · [原版轮班动画](assets/preview.mp4) · [透明 SVG](assets/prism-pals.svg) · [MIT](LICENSE)
 
+## Prism Ocean · 鼠标交互
+
+[下载互动样例](ocean/Ocean-Interactive.zip) · [本机 Codex 交互指令](ocean/START.md)
+
+解压后打开 ocean/interaction.html，在海豚身上连戳四下、长按或拖动。此样例需要能执行 JavaScript 的视图。实际客户端接入需另行验证。
+
 ## Prism Ocean · 海豚轮班壁纸
 
-[下载新版修复包](ocean/Ocean-Fix.zip) · [观看 14 秒动作演示](ocean/Ocean-Motion.mp4) · [源码与安装说明](ocean/)
+[下载纯壁纸包](ocean/Ocean-Fix.zip) · [观看 14 秒动作演示](ocean/Ocean-Motion.mp4) · [源码与安装说明](ocean/)
 
 新版聊天壁纸共 420 帧，包含焦虑冒汗、紫线无语、聚光灯演说、收赞和定时击掌。
 
