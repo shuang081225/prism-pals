@@ -6,6 +6,13 @@
 
 **[互动视频](assets/interaction.mp4)** · [原版轮班动画](assets/preview.mp4) · [透明 SVG](assets/prism-pals.svg) · [MIT](LICENSE)
 
+## Prism Ocean · 潮汐版
+
+[安装与自定义尺寸](tide/README.md) · [下载主题插件](tide/Prism-Ocean-Tide.zip) · [转场分镜](tide/sequence.png)
+
+首页星轨双海豚、聊天入场和 420 帧轮班动画。另附独立交互演示和海豚气泡样例。
+
+
 ## Prism Ocean · 鼠标交互
 
 [下载互动样例](ocean/Ocean-Interactive.zip) · [本机 Codex 交互指令](ocean/START.md)

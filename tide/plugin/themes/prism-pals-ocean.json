@@ -1,0 +1,28 @@
+{
+  "label": "Prism Pals Ocean",
+  "mode": "dark",
+  "seeds": {
+    "sidebar": "#0C1525",
+    "link": "#9DDEFF",
+    "cardBorder": "#94C7FF4A",
+    "background": "#070E1C",
+    "primaryForeground": "#070E1C",
+    "foreground": "#E6EFFF",
+    "primary": "#91D9FF",
+    "card": "#152238",
+    "border": "#C9DFFF24"
+  },
+  "wallpapers": {
+    "chat": {
+      "opacity": 1,
+      "src": "assets/Ocean-Landing.svg",
+      "rendering": "auto"
+    },
+    "home": {
+      "opacity": 1,
+      "src": "assets/home.svg",
+      "rendering": "auto"
+    }
+  },
+  "id": "prism-pals-ocean"
+}

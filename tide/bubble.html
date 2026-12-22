@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prism Tide · 海豚气泡</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081326 url(demo/chat-bg.png) center/cover fixed;color:#edf7ff;font:16px/1.65 "Microsoft YaHei",sans-serif}main{width:min(830px,92%);margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:5vh 0}header,form{display:flex;align-items:center;gap:12px}header{border-bottom:1px solid #abcbea24;padding:0 0 16px}small{color:#a0bcd6;letter-spacing:2px;font-size:12px}button{color:inherit;background:#18304c;border:1px solid #adddff40;border-radius:22px;padding:9px 17px;cursor:pointer}header button{margin-left:auto}section{margin:auto 0;padding:32px 0}.row{display:flex;justify-content:flex-end;margin:32px 34px 40px 64px}
+.fish{--ink:#193052;--top:#fff;--base:#e4f4ff;--low:#b5d8f6;--edge:#f7fbff;position:relative;isolation:isolate;max-width:100%;color:var(--ink);background:linear-gradient(var(--top),var(--base) 68%,var(--low));border:1px solid var(--edge);box-shadow:inset 0 -3px 0 #9dcafa55,0 8px 23px #02091955;border-radius:28px 39px 24px 28px;padding:15px 66px 16px 24px;min-height:62px;white-space:pre-wrap;overflow-wrap:anywhere}
+.dark .fish{--ink:#ecfaff;--top:#314e78;--base:#1c3756;--low:#1c4660;--edge:#84bfdf}
+.fish svg{position:absolute;overflow:visible;pointer-events:none}.tail{left:-51px;bottom:2px;width:56px;z-index:-1}.face{width:80px;right:-23px;bottom:1px}.fin{width:39px;right:37px;bottom:-13px}.crest{width:38px;right:52px;top:-14px;z-index:-1}
+form{background:#132237e8;border:1px solid #94c7ff55;border-radius:22px;padding:14px}textarea{flex:1;min-width:0;background:none;border:0;color:white;font:inherit;resize:vertical;padding:5px}form button{background:#afddff;color:#0c2842}footer{text-align:center;font-size:12px;color:#a6bfd7;margin-top:12px}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="pearl" x2=".7" y2="1"><stop stop-color="#fafaff"/><stop offset=".32" stop-color="#d6caff"/><stop offset=".67" stop-color="#a2effa"/><stop offset="1" stop-color="#90b9f5"/></linearGradient><linearGradient id="gem" x2=".5" y2="1"><stop stop-color="#ff616d"/><stop offset=".35" stop-color="#ffc632"/><stop offset=".6" stop-color="#5bdab5"/><stop offset="1" stop-color="#5691ff"/></linearGradient></defs></svg>
+<template><div class="row"><div class="fish"><svg class="tail" viewBox="0 0 56 56"><path d="M56 23Q36 33 29 19Q23 5 4 3Q3 23 20 28Q5 33 3 51Q24 52 30 36Q41 30 56 45" fill="url(#pearl)" stroke="#dcf6ff"/><path d="M10 10L24 24M9 45L24 33" stroke="#ffffff99" stroke-width="2"/><path d="M-2 21q0 6 5 6q-5 0-5 6q0-6-5-6q5 0 5-6" fill="#ffdc8c"/></svg><svg class="crest" viewBox="0 0 38 15"><path d="M0 15Q10 11 6 1Q23 1 33 15" fill="var(--top)" stroke="var(--edge)"/></svg><svg class="face" viewBox="0 0 80 58"><path d="M55 31Q79 29 78 38Q76 48 43 49" fill="var(--base)" stroke="var(--edge)"/><path d="M40 38Q49 46 68 39" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="24" cy="38" rx="8" ry="3.6" fill="#ff9db5" opacity=".7"/><ellipse cx="30" cy="27" rx="4" ry="5.5" fill="var(--ink)"/><circle cx="31" cy="25" r="1.6" fill="var(--top)"/><path d="M23 1Q24 9 32 10Q24 11 23 19Q22 11 14 10Q22 9 23 1" fill="url(#gem)"/></svg><svg class="fin" viewBox="0 0 39 24"><path d="M37 2Q24 24 3 21Q5 10 16 5" fill="url(#pearl)" stroke="#dbf5ff"/></svg><span></span></div></div></template>
+<main><header><b>✦　Prism Tide</b><small>海豚气泡</small><button id="mode">换成深海蓝</button></header>
+<section><small>短消息</small><div id="one"></div><small>长消息</small><div id="two"></div><small>你的预览</small><div id="three"></div></section>
+<form><textarea aria-label="预览文字" rows="2">今天也要一起游去星星那边吗？</textarea><button type="button" id="more">试试多行</button></form><footer>仅本地预览 · 不会发送消息</footer></main>
+<script>
+const q=s=>document.querySelector(s)
+function show(id,t){const a=q('template').content.cloneNode(true);a.querySelector('span').textContent=t;q(id).replaceChildren(a)}
+show('#one','好呀！');show('#two','我刚刚在海底捡到了一颗会发光的星星，想把它藏进你的口袋里。')
+const box=q('textarea');box.oninput=()=>show('#three',box.value||'…');box.oninput()
+q('#more').onclick=()=>{box.value+='\n再带上一只会敲键盘的小海豚。';box.oninput()}
+q('#mode').onclick=e=>e.target.textContent=document.body.classList.toggle('dark')?'换成珍珠白':'换成深海蓝'
+q('form').onsubmit=e=>e.preventDefault()
+</script></html>

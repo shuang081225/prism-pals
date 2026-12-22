@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism Ocean · 潮汐</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070e1c;color:#e6efff;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;display:flex;min-height:100dvh}button,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0}button:hover{filter:brightness(1.24)}.bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+aside,main{position:relative;isolation:isolate}aside{width:clamp(218px,19vw,300px);padding:24px 14px 15px;border-right:1px solid #b6d5ff20;display:flex;flex-direction:column;min-height:672px}
+.brand{font-size:19px;letter-spacing:.3px;display:flex;align-items:center;gap:12px;margin:0 9px 26px;font-weight:600}.gem{display:inline-block;width:28px;height:28px;flex-shrink:0;background:conic-gradient(#ff706d,#5c97ff,#69e8ca,#ffe37b,#ff706d);clip-path:polygon(50% 0,60% 30%,70% 40%,100% 50%,70% 60%,60% 70%,50% 100%,40% 70%,30% 60%,0 50%,30% 40%,40% 30%)}
+aside button,aside .line{display:flex;gap:12px;align-items:center;text-align:left;border-radius:11px;padding:11px 14px;color:#bdcce2;margin:2px 0}.line span{font-size:20px;line-height:1}.new{background:#b5d9ff0d;border:1px solid #abdaff30;color:white}.selected{background:linear-gradient(100deg,#75bbff26,#7097d40f);box-shadow:inset 2px 0 #91d9ff;color:white}.history{font-size:13px;letter-spacing:2px;color:#899ebb;margin:32px 12px 10px}aside footer{margin-top:auto;padding:16px 10px 3px;color:#c1d8ea;border-top:1px solid #c8f0ff27;font-size:13px}
+main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+header,nav,.inline,.author{display:flex;align-items:center;gap:12px}header{height:68px;justify-content:space-between;border-bottom:1px solid #c9dfff18;padding:0 4%;font-size:14px;color:#cadaef}
+header small{color:#9eb1c7}article{width:min(82%,940px);margin:0 auto;flex:1;display:flex;flex-direction:column;padding:clamp(24px,6vh,62px) 0 18px}
+#mine{align-self:end;background:#20344da6;padding:14px 22px;border:1px solid #9cd6fd26;border-radius:20px 20px 5px 20px;max-width:85%;overflow-wrap:anywhere}h2{font-size:18px;font-weight:500;letter-spacing:.4px;margin:0}
+.author{margin-top:32px}.author .gem{width:23px;height:23px}p{color:#c3d4eb;margin:12px 0 0;max-width:680px;line-height:1.95}
+.panel{margin:23px 0 0;display:flex;gap:15px;align-items:center;flex-wrap:wrap}.status{font-size:13px;border-radius:30px;padding:5px 14px;color:#96ebd4;background:#60e3c414;border:1px solid #70ebd029}.working .status{color:#a2d9ff;background:#3965b62b}.hint{font-size:13px;color:#9db4d3}
+.space{min-height:210px;flex:1;display:flex;align-items:center;justify-content:center}
+#dock{position:relative;border:1px solid #94c7ff4a;background:linear-gradient(110deg,#19273ded,#101c30f2);border-radius:23px;box-shadow:0 9px 45px #03091688}
+#dock:before{content:'';height:2px;position:absolute;top:-1px;left:2.5%;right:2.5%;background:linear-gradient(90deg,transparent,#9ae6ff,#fff0da,#c8c1ff,#92dcff,transparent);border-radius:50%}
+textarea{display:block;resize:none;width:100%;height:72px;background:transparent;padding:20px 22px;outline:none;border:0}
+textarea::placeholder{color:#899fba}nav{padding:0 15px 14px 20px;color:#c3d5ed;font-size:14px;justify-content:space-between}
+#toggle{color:#0b1a33;background:linear-gradient(115deg,#dbf3ff,#94caff);padding:9px 21px;border-radius:24px;font-weight:600}
+.working #toggle{background:#ffdcb0}#tip{text-align:center;color:#94abc7;font-size:12px;margin-top:13px}
+#home{height:clamp(200px,39vh,430px);background:center top/cover no-repeat;mask-image:radial-gradient(ellipse at 50% 38%,black 35%,transparent 72%)}
+.welcome{text-align:center;font-size:24px;margin-bottom:35px}
+#intro:not([hidden])~.space{min-height:4px}
+@media(max-width:760px){aside{display:none}article{width:91%;padding-top:14px}header{height:50px}.space{min-height:160px}.panel{margin-top:15px}.author{margin-top:18px}#tip{font-size:11px}nav{font-size:12px}#toggle{padding:9px 12px}.welcome{font-size:19px}}
+@media(max-height:740px){article{padding-top:14px}.author{margin-top:12px}.panel{margin-top:10px}p{font-size:14px}.space{min-height:180px}#home{height:240px}}
+</style>
+<aside><canvas id="sky" class="bg"></canvas><div class="brand"><i class="gem"></i>Prism Ocean</div>
+<button class="new" id="new">＋　新建对话</button>
+<div class="line"><span>◷</span>自动化</div><div class="line"><span>⊞</span>插件</div>
+<div class="history">我的对话</div>
+<button id="history" class="selected">✦　星海与双海豚</button>
+<div class="line">　　像素动画调试</div><div class="line">　　新首页设计</div>
+<footer>✧　潮汐　 /　纯海豚版</footer></aside>
+<main><canvas id="ocean" class="bg"></canvas>
+<header><button id="back">☰　 星海与双海豚　⌄</button><small>本地交互预览</small></header>
+<article>
+<section id="intro" hidden><div id="home"></div><div class="welcome">晚上好。今天想做些什么？</div></section>
+<div id="mine">让两只小海豚在工作时轮班，停下来以后呢？</div>
+<section id="reply"><div class="author"><i class="gem"></i><h2>Antigravity</h2></div>
+<p id="answer"></p><div class="panel"><span class="status" id="state"></span><span class="hint" id="clock"></span></div></section>
+<div class="space"></div><div id="dock">
+<textarea aria-label="模拟任务内容" placeholder="输入一条模拟任务，或直接点击开始工作"></textarea>
+<nav><span class="inline">✧　Prism Pals</span><button id="toggle">▶　开始工作</button></nav>
+</div><div id="tip">沿输入框上沿左右拖动海豚　·　长按蓄力　·　连戳四次击掌</div>
+</article></main>
+<script src="pet.js"></script><script src="dock.js"></script><script src="sea.js"></script>
+<script>
+const $=id=>document.getElementById(id),field=document.querySelector('textarea');
+sea($('sky'),true);sea($('ocean'),false);
+$('home').style.backgroundImage='url("home.svg")';
+let buddy=mountTide($('dock')),started=0,finished=false,taskText=$('mine').textContent;
+function refresh(){
+ if(!buddy)return;
+ const job=buddy.pet.working,name=buddy.pet.role==='work'?'眼镜海豚':'表演狂';
+ $('state').textContent=(job?'工作中':'待机')+'　·　'+name;
+ $('clock').textContent=job?((performance.now()-started)/1000).toFixed(1)+' 秒　 /　每 6 秒轮班':(finished?'本轮结束，保留当前角色':'只在工作时轮班');
+ $('answer').textContent=job?'两只海豚正在轮班。试着在不同时间结束工作，看谁会留下来陪你。':finished?(name+'留下来了。拖到喜欢的位置，下次打开也能在那里找到它。'):'谁在任务结束时当班，谁就留下来陪你。试试让它们工作一会儿，再点结束。';
+}
+function setJob(on){
+ if(!buddy)page(false);
+ if(on){started=performance.now();if(field.value.trim())taskText=field.value.trim();field.value='';$('mine').textContent=taskText}
+ finished=!on;buddy.setWorking(on);
+ document.body.classList.toggle('working',on);$('toggle').textContent=on?'■　结束工作':'▶　开始工作';refresh()
+}
+function page(home){
+ if(buddy?.pet.working)setJob(false);
+ if(home&&buddy){buddy.destroy();buddy=null}
+ if(!home&&!buddy)buddy=mountTide($('dock'));
+ $('history').classList.toggle('selected',!home);
+ $('intro').hidden=!home;$('mine').hidden=$('reply').hidden=home;
+ $('tip').textContent=home?'点击开始工作，进入对话':'沿输入框上沿左右拖动海豚　·　长按蓄力　·　连戳四次击掌';
+ refresh()
+}
+$('new').onclick=()=>page(true);$('history').onclick=()=>page(false);$('back').onclick=()=>page(!!buddy);
+$('toggle').onclick=()=>setJob(!buddy?.pet.working);
+field.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!buddy?.pet.working){e.preventDefault();setJob(true)}};
+refresh();setInterval(refresh,150);
+</script></html>
