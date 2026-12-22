@@ -6,6 +6,21 @@
 
 **[互动视频](assets/interaction.mp4)** · [原版轮班动画](assets/preview.mp4) · [透明 SVG](assets/prism-pals.svg) · [MIT](LICENSE)
 
+## 彩虹四芒星
+
+<img src="assets/gemini-star.svg" width="130" height="130" alt="红顶、黄左、绿底、蓝右的像素四芒星，星光在内部闪烁">
+
+这枚独立的像素徽章取色自 Gemini 图标。色块保持固定，星光每 2.4 秒循环一次。它不会替换两只海豚原有的星徽。
+
+- [透明 SVG](assets/gemini-star.svg) 适合网页和深浅色背景，跟随系统的减少动态效果设置。
+- [深色背景 GIF](assets/gemini-star.gif) 共 24 帧，适合不支持 SVG 动画的平台。
+- [生成脚本](tools/gemini-star.cjs) 只依赖 Node.js 内置模块。在仓库根目录运行 `node tools/gemini-star.cjs` 即可重新生成这两个文件。
+
+```html
+<img src="assets/gemini-star.svg" width="65" height="65" alt="彩虹四芒星">
+```
+
+
 ## v0.2.0 · 戳、按、拖
 
 下载并解压整个项目，双击 `index.html`，用鼠标或触屏操作输入框上方的海豚。点击「工作狂」或「表演狂」可直接切换角色。
